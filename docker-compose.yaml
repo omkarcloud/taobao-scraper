@@ -1,0 +1,13 @@
+services:
+  taobao-scraper:
+    build: .
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - PORT=8000
+      # Optional: leave this unset to go out from your own connection.
+      # From Asia or Australia, your own connection gets everything. Anywhere else,
+      # set TAOBAO_PROXY to a residential proxy in Taiwan, or sorts, price ranges,
+      # filters and full product details may not come through.
+      # - TAOBAO_PROXY=http://user:pass@host:port

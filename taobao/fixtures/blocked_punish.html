@@ -1,0 +1,56 @@
+
+<a id="a-link"></a>
+<script charset="utf-8" src="https://g.alicdn.com/mtb/lib-windvane/3.0.6/windvane.js" crossorigin></script>
+<script src="https://image.uc.cn/s/uae/g/6h/node/uc-cn-jssdk/prod/2.8.54/jssdk_cn.js" crossorigin></script>
+<script>
+  localStorage.x5referer = window.location.href;
+  var link = document.getElementById("a-link");
+  var isMobile = navigator.userAgent.match(/.*(iPhone|iPad|Android|ios|SymbianOS|Windows Phone).*/i);
+  var isHarmony = navigator.userAgent.match(/ArkWeb/i);
+  var isQwen = navigator.userAgent.match(/AliApp\(tongyi\/[^)]+\)/i);
+  var host = (isMobile || isHarmony) ? "https://login.m.taobao.com/login.htm?from=sm&ttid=h5@iframe&redirectURL=" : "https://login.taobao.com/member/login.jhtml?redirectURL=";
+  try {
+	var hostValue = window.location.host;
+	var parts = hostValue && hostValue.split('.');
+	var exp = new Date();
+	var maxAge = -100;
+	exp.setTime(exp.getTime() + maxAge);
+	var cookie = 'x5secdata=;maxAge=' + maxAge + ';expires=' + exp.toUTCString() + ';path=/;domain=.' + parts.slice(-2).join('.') + ';';
+	document.cookie = cookie;
+	document.cookie = cookie + 'Secure;SameSite=None';
+  } catch(e) {}
+  var jump = "https%3a%2f%2fworld.taobao.com:443/item/SnA2dmxGcWpIZXRWLzJoZ0tCQjdXQT09.htm%2F_____tmd_____%2Fpage%2Flogin_jump%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26_lgt_%3Ddda17a9e1187a2e63aba418fd06197b6___56552___0c2290073b38ebc44a85103230353aa2___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06cc71c568b6e5e11327758f8798c39e0d00b05e4aba1ffc2bc0ffed20102c00b81a6ab88a730ab3a82aac9a529624e71e4d92a8448f5bf77e4df93a1282a9b9195bbdfed44e4544fb9f7eb5948c80e40457f380a4a7e9f814599bf06a23b8a6a2947d3153146d21decb322cc5d2e096093e86138a477641fd119237df70497db2f38803feae882469a4fc40417044aa169915ffee67e86ab66ccfcc8264300c5968646ca5c62ef7e04a562b601a28be0a9ad9374fb74e2f2c19254be0d5c40d0b5553f5e24fd7365d15e9d5705f86965f886ffc9b17ba6666751952f8ec9a344b64365be949bbfb85c2f3719bbec315ef9568ceadbda448ba90796994c3fcb9c45%26uuid%3Ddda17a9e1187a2e63aba418fd06197b6";
+  link.href = host + jump;
+  if (isQwen && window.ucapi) {
+  	window.ucapi.invoke("biz.uccTrustLogin", {
+        "site":"taobao",
+  		"h5Only": "1"
+    });
+  } else if (window.themis && window.WindVane && !isHarmony) {
+    window.WindVane.call('aluWVJSBridge', 'sdkLogin', {}, function(e) {
+  		window.addEventListener('pageshow', function(event) {
+        	if (event.persisted) {
+  				localStorage.x5referer = "";
+          		window.location.reload();
+        	}
+        });
+  		window.location.href = decodeURIComponent(jump);
+  	}, function(e) {
+  		console.log(e);
+  		history.go(-1);
+		setTimeout(function(){
+  			window.WindVane.call('WebAppInterface', 'pop', {}, function(e) {
+            }, function (e) {});
+  		}, 100);
+  	});
+  } else {
+  	link.click();
+  }
+ window._config_ = {
+   "action": "login",
+   "url": "https://login.taobao.com/member/login.jhtml?style=mini&newMini2=true&from=sm&full_redirect=false&redirectURL=https%3a%2f%2fworld.taobao.com:443/item/SnA2dmxGcWpIZXRWLzJoZ0tCQjdXQT09.htm%2F_____tmd_____%2Fpage%2Fclose_iframe_page%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26uuid%3Ddda17a9e1187a2e63aba418fd06197b6%26_lgt_%3Ddda17a9e1187a2e63aba418fd06197b6___56552___0c2290073b38ebc44a85103230353aa2___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06cc71c568b6e5e11327758f8798c39e0d00b05e4aba1ffc2bc0ffed20102c00b81a6ab88a730ab3a82aac9a529624e71e4d92a8448f5bf77e4df93a1282a9b9195bbdfed44e4544fb9f7eb5948c80e40457f380a4a7e9f814599bf06a23b8a6a2947d3153146d21decb322cc5d2e096093e86138a477641fd119237df70497db2f38803feae882469a4fc40417044aa169915ffee67e86ab66ccfcc8264300c5968646ca5c62ef7e04a562b601a28be0a9ad9374fb74e2f2c19254be0d5c40d0b5553f5e24fd7365d15e9d5705f86965f886ffc9b17ba6666751952f8ec9a344b64365be949bbfb85c2f3719bbec315ef9568ceadbda448ba90796994c3fcb9c45",
+   "h5url": "https://login.m.taobao.com/login.htm?from=sm&ttid=h5@iframe&redirectURL=https%3a%2f%2fworld.taobao.com:443/item/SnA2dmxGcWpIZXRWLzJoZ0tCQjdXQT09.htm%2F_____tmd_____%2Fpage%2Fclose_iframe_page%3Frand%3DS3WxGHAgAt756EpznwfNzJq2AFA2qBNla3j6EINUS8We9dazM_iKElp8DwVSHZUevpC41Bx7RzivXIj9RnZgdg%26uuid%3Ddda17a9e1187a2e63aba418fd06197b6%26_lgt_%3Ddda17a9e1187a2e63aba418fd06197b6___56552___0c2290073b38ebc44a85103230353aa2___eaebc79cac1eb5d2f7d8b4595e00ec73344a42d5a0b8cf56539c823cd24ac06cc71c568b6e5e11327758f8798c39e0d00b05e4aba1ffc2bc0ffed20102c00b81a6ab88a730ab3a82aac9a529624e71e4d92a8448f5bf77e4df93a1282a9b9195bbdfed44e4544fb9f7eb5948c80e40457f380a4a7e9f814599bf06a23b8a6a2947d3153146d21decb322cc5d2e096093e86138a477641fd119237df70497db2f38803feae882469a4fc40417044aa169915ffee67e86ab66ccfcc8264300c5968646ca5c62ef7e04a562b601a28be0a9ad9374fb74e2f2c19254be0d5c40d0b5553f5e24fd7365d15e9d5705f86965f886ffc9b17ba6666751952f8ec9a344b64365be949bbfb85c2f3719bbec315ef9568ceadbda448ba90796994c3fcb9c45",
+   "dialogSize": {"width": "", "height": ""}
+};
+</script>
+<!--rgv587_flag:sm-->
