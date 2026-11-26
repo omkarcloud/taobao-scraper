@@ -244,7 +244,7 @@ def _questions(raw):
 
 def parse_best(html):
     """The top-rated page of a keyword -> {keyword, total_count, products}.
-    The first products (5 on a full page) are the ones the page features:
+    The first products (5 to 11 seen) are the ones the page features:
     they carry `reviews`, `review_tags` and `questions`; on the rest
     `reviews` and `questions` are null."""
     http, page_data = page(html, "sales-pc")
